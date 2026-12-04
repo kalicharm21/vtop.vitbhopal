@@ -50,7 +50,7 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.25);
         }
 
-        /* VTOP Data Table Styling matching screenshots */
+        /* VTOP Data Table Styling */
         .vtop-table {
             width: 100%;
             border-collapse: collapse;
@@ -90,28 +90,6 @@
             letter-spacing: 0.4px;
             border-top: 1px solid #8aa4e6 !important;
             border-bottom: 1px solid #8aa4e6 !important;
-        }
-
-        /* Editable Field Visual Feedback */
-        [contenteditable="true"] {
-            outline: none;
-            border-radius: 3px;
-            transition: background-color 0.15s ease, box-shadow 0.15s ease;
-            min-height: 20px;
-        }
-
-        .edit-highlight [contenteditable="true"]:hover {
-            box-shadow: inset 0 0 0 1px rgba(0, 115, 216, 0.55);
-            background-color: rgba(255, 255, 255, 0.55);
-            cursor: text;
-        }
-
-        [contenteditable="true"]:focus {
-            box-shadow: 0 0 0 2px #0073d8 !important;
-            background-color: #ffffff !important;
-            color: #000000 !important;
-            padding-left: 4px;
-            padding-right: 4px;
         }
 
         /* Left Sidebar Styling (Desktop Rail & Mobile Slide-Over Drawer) */
@@ -213,7 +191,7 @@
             transition: all 0.2s ease-in-out;
         }
 
-        /* Print Styles - hide floating helper controls when printing */
+        /* Print Styles */
         @media print {
             .no-print {
                 display: none !important;
@@ -227,11 +205,7 @@
         }
     </style>
 </head>
-<body class="edit-highlight min-h-screen flex flex-col">
-
-    <!-- Hidden File Inputs for Student & Proctor Photo Uploads -->
-    <input type="file" id="avatarUploadInput" accept="image/*" class="hidden">
-    <input type="file" id="proctorUploadInput" accept="image/*" class="hidden">
+<body class="min-h-screen flex flex-col">
 
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden"></div>
@@ -280,22 +254,22 @@
 
         <!-- Center/Right Group: Session Timer & User Profile Dropdown -->
         <div class="flex items-center space-x-2 sm:space-x-6 shrink-0">
-            <!-- Session Countdown (clickable to reset) -->
+            <!-- Session Countdown -->
             <button onclick="resetSessionTimer()" title="Click to reset session timer" class="flex items-center text-[11px] sm:text-xs font-semibold tracking-wide text-white hover:text-yellow-200 transition px-1.5 py-1 rounded">
-                <span class="hidden xs:inline">Session Time :&nbsp;</span>
-                <span class="xs:hidden"><i class="fa-regular fa-clock mr-1"></i></span>
+                <span class="hidden sm:inline">Session Time :&nbsp;</span>
+                <span class="sm:hidden"><i class="fa-regular fa-clock mr-1"></i></span>
                 <span id="sessionTimerDisplay" class="tabular-nums">6m 51s</span>
             </button>
 
             <!-- User Profile Pill -->
             <div class="relative">
                 <button id="userMenuBtn" class="flex items-center space-x-1.5 sm:space-x-2 hover:bg-white/10 py-1 px-1.5 sm:px-2 rounded transition focus:outline-none">
-                    <img id="navAvatarImg"
-                         src=/download.png
+                    <img src="/download.png"
+                         onerror="this.src='https://placehold.co/100x100/1e3a8a/ffffff?text=IM'"
                          alt="Student Avatar"
                          class="w-7 h-7 rounded-full object-cover border border-white/70 bg-gray-200">
                     <span class="hidden sm:inline text-xs font-semibold tracking-tight uppercase">
-                        <span id="navRegNo">23BAI10462</span> (STUDENT)
+                        23BAI10462 (STUDENT)
                     </span>
                     <i class="fa-solid fa-caret-down text-[10px]"></i>
                 </button>
@@ -303,28 +277,16 @@
                 <!-- User Dropdown -->
                 <div id="userDropdownMenu" class="hidden absolute right-0 mt-1.5 w-56 bg-white text-gray-800 rounded shadow-lg border border-gray-200 py-1.5 text-xs z-50">
                     <div class="px-3.5 py-2 border-b border-gray-100">
-                        <p class="font-bold text-gray-900 truncate" id="dropdownName">ISHAAN MITTAL</p>
-                        <p class="text-gray-500 text-[11px]" id="dropdownReg">23BAI10462 (STUDENT)</p>
+                        <p class="font-bold text-gray-900 truncate">ISHAAN MITTAL</p>
+                        <p class="text-gray-500 text-[11px]">23BAI10462 (STUDENT)</p>
                     </div>
                     <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2">
                         <i class="fa-solid fa-id-card text-blue-600 w-4"></i>
                         <span>Profile</span>
                     </button>
-                    <button onclick="triggerPhotoUpload()" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2">
-                        <i class="fa-solid fa-camera text-blue-600 w-4"></i>
-                        <span>Upload Student Photo</span>
-                    </button>
                     <button onclick="showToast('Password change portal opened')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2">
                         <i class="fa-solid fa-key text-amber-600 w-4"></i>
                         <span>Change Password</span>
-                    </button>
-                    <button onclick="saveAllData(true)" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2 border-t border-gray-100">
-                        <i class="fa-solid fa-floppy-disk text-green-600 w-4"></i>
-                        <span>Save Edits Locally</span>
-                    </button>
-                    <button onclick="resetAllData()" class="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 flex items-center space-x-2">
-                        <i class="fa-solid fa-rotate-left w-4"></i>
-                        <span>Reset Default Data</span>
                     </button>
                     <button onclick="showToast('Signed out of VTOP session')" class="w-full text-left px-3.5 py-2 hover:bg-gray-100 text-gray-700 flex items-center space-x-2 border-t border-gray-100 font-medium">
                         <i class="fa-solid fa-right-from-bracket text-gray-600 w-4"></i>
@@ -430,43 +392,29 @@
 
                     <!-- Left Column: Photo Box (110x135) + Student Name -->
                     <div class="lg:col-span-3 flex flex-col items-center justify-center">
-                        <div onclick="triggerPhotoUpload()"
-                             title="Click to upload or change profile photo"
-                             class="group relative w-[110px] h-[135px] rounded-md border border-[#337ab7] overflow-hidden bg-gray-100 cursor-pointer shadow-xs">
-                            <img id="mainProfilePhoto"
-                                 src=/download.png
+                        <div class="w-[110px] h-[135px] rounded-md border border-[#337ab7] overflow-hidden bg-gray-100 shadow-xs">
+                            <img src="/download.png"
+                                 onerror="this.src='https://placehold.co/220x270/1e3a8a/ffffff?text=ISHAAN+MITTAL'"
                                  alt="Student Photo"
                                  class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-[10px] font-medium text-center p-1">
-                                <i class="fa-solid fa-camera text-sm mb-1"></i>
-                                <span>Change Photo</span>
-                            </div>
                         </div>
-                        <div id="studentNameField"
-                             data-field="studentName"
-                             contenteditable="true"
-                             spellcheck="false"
-                             class="mt-1.5 text-[11px] font-bold text-gray-800 uppercase tracking-wide text-center px-1">ISHAAN MITTAL</div>
+                        <div class="mt-1.5 text-[11px] font-bold text-gray-800 uppercase tracking-wide text-center px-1">
+                            ISHAAN MITTAL
+                        </div>
                     </div>
 
                     <!-- Center Column: Register Number & Program/Branch -->
                     <div class="lg:col-span-5 space-y-3 text-center sm:text-left">
                         <div class="text-[13px]">
                             <span class="vtop-maroon-label">REGISTER NUMBER: </span>
-                            <span id="headerRegNo"
-                                  data-field="regNo"
-                                  contenteditable="true"
-                                  spellcheck="false"
-                                  class="text-gray-900 font-medium">23BAI10462</span>
+                            <span class="text-gray-900 font-medium">23BAI10462</span>
                         </div>
 
                         <div class="space-y-1.5 text-[13px]">
                             <div class="vtop-maroon-label">PROGRAM &amp; BRANCH:</div>
-                            <div id="programBranchField"
-                                 data-field="programBranch"
-                                 contenteditable="true"
-                                 spellcheck="false"
-                                 class="text-gray-900 leading-snug font-normal pt-0.5">BTECH - Computer Science and Engineering (Artificial Intelligence and Machine Learning)</div>
+                            <div class="text-gray-900 leading-snug font-normal pt-0.5">
+                                BTECH - Computer Science and Engineering (Artificial Intelligence and Machine Learning)
+                            </div>
                         </div>
                     </div>
 
@@ -474,20 +422,12 @@
                     <div class="lg:col-span-4 space-y-3 text-center sm:text-left">
                         <div class="text-[13px] break-all">
                             <span class="vtop-maroon-label">VIT EMAIL: </span>
-                            <span id="vitEmailField"
-                                  data-field="vitEmail"
-                                  contenteditable="true"
-                                  spellcheck="false"
-                                  class="text-gray-900 font-normal">ishaan.23bai10462@vitbhopal.ac.in</span>
+                            <span class="text-gray-900 font-normal">ishaan.23bai10462@vitbhopal.ac.in</span>
                         </div>
 
                         <div class="text-[13px]">
                             <span class="vtop-maroon-label">SCHOOL NAME: </span>
-                            <span id="schoolNameField"
-                                  data-field="schoolName"
-                                  contenteditable="true"
-                                  spellcheck="false"
-                                  class="text-gray-900 font-normal">School of Computing Science and Engineering</span>
+                            <span class="text-gray-900 font-normal">School of Computing Science and Engineering</span>
                         </div>
                     </div>
                 </div>
@@ -504,7 +444,7 @@
                                 <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-address-book text-lg"></i>
                                 </div>
-                                <span id="title-personal" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">PERSONAL INFORMATION</span>
+                                <span class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">PERSONAL INFORMATION</span>
                             </div>
                             <i id="chevron-personal" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
                         </button>
@@ -514,55 +454,55 @@
                                 <tbody>
                                     <tr>
                                         <td class="vtop-label-cell">APPLICATION NUMBER</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_appNo">2023010329</td>
+                                        <td class="vtop-value-cell">2023010329</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">STUDENT NAME</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_name">ISHAAN MITTAL</td>
+                                        <td class="vtop-value-cell">ISHAAN MITTAL</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">DATE OF BIRTH</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_dob">29-Dec-2004</td>
+                                        <td class="vtop-value-cell">29-Dec-2004</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">GENDER</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_gender">MALE</td>
+                                        <td class="vtop-value-cell">MALE</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">NATIVE LANGUAGE</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_lang">HINDI</td>
+                                        <td class="vtop-value-cell">HINDI</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">NATIVE STATE</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_state">UTTAR PRADESH</td>
+                                        <td class="vtop-value-cell">UTTAR PRADESH</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">BLOOD GROUP</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_blood">B+</td>
+                                        <td class="vtop-value-cell">B+</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">PHYSICALLY CHALLENGED</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_phys">NO</td>
+                                        <td class="vtop-value-cell">NO</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">COMMUNITY</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_comm">GENERAL</td>
+                                        <td class="vtop-value-cell">GENERAL</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">RELIGION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_relig">HINDU</td>
+                                        <td class="vtop-value-cell">HINDU</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">CASTE</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_caste">GENERAL UNRESERVED</td>
+                                        <td class="vtop-value-cell">GENERAL UNRESERVED</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">NATIONALITY</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_nation">INDIAN</td>
+                                        <td class="vtop-value-cell">INDIAN</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">HOSTELLER</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_hostel">HOSTELLER</td>
+                                        <td class="vtop-value-cell">HOSTELLER</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -578,7 +518,7 @@
                                 <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-graduation-cap text-base"></i>
                                 </div>
-                                <span id="title-educational" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">EDUCATIONAL INFORMATION</span>
+                                <span class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">EDUCATIONAL INFORMATION</span>
                             </div>
                             <i id="chevron-educational" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200 rotate-180"></i>
                         </button>
@@ -588,43 +528,43 @@
                                 <tbody>
                                     <tr>
                                         <td class="vtop-label-cell">10TH BOARD</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10board">CBSE</td>
+                                        <td class="vtop-value-cell">CBSE</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">10TH SCHOOL NAME</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10school">ST. PETER'S COLLEGE</td>
+                                        <td class="vtop-value-cell">ST. PETER'S COLLEGE</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">10TH YEAR OF PASSING</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10year">2021</td>
+                                        <td class="vtop-value-cell">2021</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">10TH PERCENTAGE / CGPA</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10perc">94.2%</td>
+                                        <td class="vtop-value-cell">94.2%</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">12TH BOARD</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12board">CBSE</td>
+                                        <td class="vtop-value-cell">CBSE</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">12TH SCHOOL NAME</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12school">ST. PETER'S COLLEGE</td>
+                                        <td class="vtop-value-cell">ST. PETER'S COLLEGE</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">12TH YEAR OF PASSING</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12year">2023</td>
+                                        <td class="vtop-value-cell">2023</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">12TH PERCENTAGE / CGPA</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12perc">91.4%</td>
+                                        <td class="vtop-value-cell">91.4%</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">QUALIFYING EXAM</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_qual">VITEEE</td>
+                                        <td class="vtop-value-cell">VITEEE</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">ADMISSION YEAR</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_admyear">2023</td>
+                                        <td class="vtop-value-cell">2023</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -640,7 +580,7 @@
                                 <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-users text-base"></i>
                                 </div>
-                                <span id="title-family" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">FAMILY INFORMATION</span>
+                                <span class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">FAMILY INFORMATION</span>
                             </div>
                             <i id="chevron-family" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
                         </button>
@@ -650,71 +590,71 @@
                                 <tbody>
                                     <tr>
                                         <td class="vtop-label-cell">NO.OF.BROTHERS</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_bro">0</td>
+                                        <td class="vtop-value-cell">0</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">NO.OF.SISTERS</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_sis">1</td>
+                                        <td class="vtop-value-cell">1</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">IF BROTHER/SISTER STUDYING IN VIT</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studying">NO</td>
+                                        <td class="vtop-value-cell">NO</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">STUDYING DETAILS</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studying_det">NA</td>
+                                        <td class="vtop-value-cell">NA</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">IF BROTHER/SISTER STUDIED IN VIT</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studied">NO</td>
+                                        <td class="vtop-value-cell">NO</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">STUDIED DETAILS</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studied_det">NA</td>
+                                        <td class="vtop-value-cell">NA</td>
                                     </tr>
                                     <!-- Periwinkle Full-Width Sub-Header: FATHER DETAILS -->
                                     <tr>
-                                        <td colspan="2" class="vtop-subbanner" contenteditable="true" data-field="f_banner_father">FATHER DETAILS</td>
+                                        <td colspan="2" class="vtop-subbanner">FATHER DETAILS</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FATHER NAME</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_father">AMBUJ MITTAL</td>
+                                        <td class="vtop-value-cell">AMBUJ MITTAL</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">QUALIFICATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_fqual">GRADUATION</td>
+                                        <td class="vtop-value-cell">GRADUATION</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">OCCUPATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_focc">BUSINESS</td>
+                                        <td class="vtop-value-cell">BUSINESS</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">ORGANIZATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_forg">CYCLE PARTS</td>
+                                        <td class="vtop-value-cell">CYCLE PARTS</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">DESIGNATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_fdesig">PROPRIETOR</td>
+                                        <td class="vtop-value-cell">PROPRIETOR</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">MOBILE NUMBER</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_fmobile">9837000000</td>
+                                        <td class="vtop-value-cell">9837000000</td>
                                     </tr>
                                     <!-- Periwinkle Full-Width Sub-Header: MOTHER DETAILS -->
                                     <tr>
-                                        <td colspan="2" class="vtop-subbanner" contenteditable="true" data-field="f_banner_mother">MOTHER DETAILS</td>
+                                        <td colspan="2" class="vtop-subbanner">MOTHER DETAILS</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">MOTHER NAME</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_mother">MOTHER NAME</td>
+                                        <td class="vtop-value-cell">MOTHER NAME</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">QUALIFICATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_mqual">GRADUATION</td>
+                                        <td class="vtop-value-cell">GRADUATION</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">OCCUPATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_mocc">HOMEMAKER</td>
+                                        <td class="vtop-value-cell">HOMEMAKER</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -730,7 +670,7 @@
                                 <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-circle-user text-lg"></i>
                                 </div>
-                                <span id="title-proctor" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">PROCTOR INFORMATION</span>
+                                <span class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">PROCTOR INFORMATION</span>
                             </div>
                             <i id="chevron-proctor" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
                         </button>
@@ -740,63 +680,54 @@
                                 <tbody>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY ID</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_id">100314</td>
+                                        <td class="vtop-value-cell">100314</td>
                                         <!-- Embedded Right-Side Proctor Photo Box spanning rows 1-4 on desktop -->
                                         <td rowspan="4" class="hidden sm:table-cell bg-[#f8efe2] border-b border-[#d8cfc2] w-[140px] text-center align-middle p-2">
-                                            <div onclick="triggerProctorPhotoUpload()"
-                                                 title="Click to upload Proctor photo"
-                                                 class="group relative mx-auto w-[105px] h-[122px] rounded border border-[#5b9bd5] overflow-hidden bg-white cursor-pointer shadow-xs">
-                                                <img id="proctorPhotoImg"
-                                                     src="https://placehold.co/210x244/334155/ffffff?text=KOMARASAMY+G"
+                                            <div class="mx-auto w-[105px] h-[122px] rounded border border-[#5b9bd5] overflow-hidden bg-white shadow-xs">
+                                                <img src="https://placehold.co/210x244/334155/ffffff?text=KOMARASAMY+G"
                                                      alt="Proctor Photo"
                                                      class="w-full h-full object-cover">
-                                                <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-[10px] font-medium p-1">
-                                                    <i class="fa-solid fa-camera text-xs mb-1"></i>
-                                                    <span>Edit Photo</span>
-                                                </div>
                                             </div>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY NAME</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_name">KOMARASAMY G</td>
+                                        <td class="vtop-value-cell">KOMARASAMY G</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY DESIGNATION</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_desig">Associate professor Senior Grade 2</td>
+                                        <td class="vtop-value-cell">Associate professor Senior Grade 2</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">SCHOOL</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_school">School of Computing Science Engineering and Artificial Intelligence (SCAI)</td>
+                                        <td class="vtop-value-cell">School of Computing Science Engineering and Artificial Intelligence (SCAI)</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">CABIN</td>
-                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_cabin">AB2 - G-03</td>
+                                        <td colspan="2" class="vtop-value-cell">AB2 - G-03</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY DEPARTMENT</td>
-                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_dept">BAI</td>
+                                        <td colspan="2" class="vtop-value-cell">BAI</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY EMAIL</td>
-                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_email">komarasamy.g@vitbhopal.ac.in</td>
+                                        <td colspan="2" class="vtop-value-cell">komarasamy.g@vitbhopal.ac.in</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY INTERCOM</td>
-                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_intercom"></td>
+                                        <td colspan="2" class="vtop-value-cell"></td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">FACULTY MOBILE NUMBER</td>
-                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_mobile">9715614081</td>
+                                        <td colspan="2" class="vtop-value-cell">9715614081</td>
                                     </tr>
-                                    <!-- Mobile-only Proctor Photo row so mobile users can also view/edit Proctor Photo -->
+                                    <!-- Mobile-only Proctor Photo row -->
                                     <tr class="sm:hidden">
                                         <td class="vtop-label-cell">FACULTY PHOTO</td>
                                         <td class="vtop-value-cell">
-                                            <div onclick="triggerProctorPhotoUpload()"
-                                                 class="relative w-[90px] h-[105px] rounded border border-[#5b9bd5] overflow-hidden bg-white cursor-pointer">
-                                                <img id="proctorPhotoImgMobile"
-                                                     src="https://placehold.co/210x244/334155/ffffff?text=KOMARASAMY+G"
+                                            <div class="w-[90px] h-[105px] rounded border border-[#5b9bd5] overflow-hidden bg-white">
+                                                <img src="https://placehold.co/210x244/334155/ffffff?text=KOMARASAMY+G"
                                                      alt="Proctor Photo"
                                                      class="w-full h-full object-cover">
                                             </div>
@@ -816,7 +747,7 @@
                                 <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
                                     <i class="fa-solid fa-house-user text-base"></i>
                                 </div>
-                                <span id="title-hostel" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">HOSTEL INFORMATION</span>
+                                <span class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">HOSTEL INFORMATION</span>
                             </div>
                             <i id="chevron-hostel" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
                         </button>
@@ -826,27 +757,27 @@
                                 <tbody>
                                     <tr>
                                         <td class="vtop-label-cell">Application Number</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_appNo">2023010329</td>
+                                        <td class="vtop-value-cell">2023010329</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">Register Number</td>
-                                        <td id="hostelRegNo" class="vtop-value-cell" contenteditable="true" data-field="h_regNo">23BAI10462</td>
+                                        <td class="vtop-value-cell">23BAI10462</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">Block Name</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_block">MENS HOSTEL BLOCK 3 (BOYS HOSTEL - Block )</td>
+                                        <td class="vtop-value-cell">MENS HOSTEL BLOCK 3 (BOYS HOSTEL - Block )</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">Room No.</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_room">B309</td>
+                                        <td class="vtop-value-cell">B309</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">Bed Type</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_bed">3- BED -NANF</td>
+                                        <td class="vtop-value-cell">3- BED -NANF</td>
                                     </tr>
                                     <tr>
                                         <td class="vtop-label-cell">Mess Information</td>
-                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_mess">MA</td>
+                                        <td class="vtop-value-cell">MA</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -858,20 +789,13 @@
         </main>
     </div>
 
-    <!-- DISCREET FLOATING EDIT & PERSISTENCE TOOLBAR (Bottom-Right) -->
-    
-
     <!-- NON-BLOCKING TOAST NOTIFICATION -->
     <div id="vtopToast" class="no-print fixed top-14 right-4 z-50 bg-[#163b69] text-white text-xs px-4 py-2.5 rounded shadow-lg border border-blue-400/30 transform translate-x-full opacity-0 transition-all duration-300 flex items-center space-x-2">
         <i class="fa-solid fa-circle-info text-yellow-400"></i>
-        <span id="vtopToastText">Saved!</span>
+        <span id="vtopToastText">Notification</span>
     </div>
 
     <script>
-        const STORAGE_KEY = 'vtop_bhopal_profile_v2';
-        const PHOTO_STORAGE_KEY = 'vtop_bhopal_photo_v2';
-        const PROCTOR_PHOTO_KEY = 'vtop_bhopal_proctor_photo_v2';
-
         // 1. Live Session Countdown Timer starting at 6m 51s (411 seconds)
         let sessionSeconds = (6 * 60) + 51;
         const timerEl = document.getElementById('sessionTimerDisplay');
@@ -944,10 +868,7 @@
             userDropdownMenu.classList.add('hidden');
         });
 
-        // 4. Accordion Toggle, Open Section, and Expand/Collapse All
-        const sectionKeys = ['personal', 'educational', 'family', 'proctor', 'hostel'];
-        let allExpanded = true;
-
+        // 4. Accordion Toggle & Open Section
         function toggleAccordion(sectionKey) {
             const body = document.getElementById(`body-${sectionKey}`);
             const chevron = document.getElementById(`chevron-${sectionKey}`);
@@ -976,173 +897,7 @@
             }
         }
 
-        function toggleAllSections() {
-            const btn = document.getElementById('toggleAllBtn');
-            allExpanded = !allExpanded;
-            sectionKeys.forEach(key => {
-                const body = document.getElementById(`body-${key}`);
-                const chevron = document.getElementById(`chevron-${key}`);
-                if (allExpanded) {
-                    body.classList.remove('hidden');
-                    chevron.classList.remove('rotate-180');
-                } else {
-                    body.classList.add('hidden');
-                    chevron.classList.add('rotate-180');
-                }
-            });
-            btn.innerHTML = allExpanded
-                ? '<i class="fa-solid fa-layer-group text-amber-300"></i><span>Collapse All</span>'
-                : '<i class="fa-solid fa-layer-group text-amber-300"></i><span>Expand All</span>';
-        }
-
-        // 5. Photo Upload Handling (Student Photo & Proctor Photo)
-        const avatarInput = document.getElementById('avatarUploadInput');
-        const mainPhoto = document.getElementById('mainProfilePhoto');
-        const navPhoto = document.getElementById('navAvatarImg');
-
-        const proctorInput = document.getElementById('proctorUploadInput');
-        const proctorPhoto = document.getElementById('proctorPhotoImg');
-        const proctorPhotoMobile = document.getElementById('proctorPhotoImgMobile');
-
-        function triggerPhotoUpload() {
-            avatarInput.click();
-        }
-
-        function triggerProctorPhotoUpload() {
-            proctorInput.click();
-        }
-
-        avatarInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const imgData = event.target.result;
-                mainPhoto.src = imgData;
-                navPhoto.src = imgData;
-                try {
-                    localStorage.setItem(PHOTO_STORAGE_KEY, imgData);
-                    showToast('Student photo updated & saved!');
-                } catch (err) {
-                    showToast('Student photo updated!');
-                }
-            };
-            reader.readAsDataURL(file);
-        });
-
-        proctorInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const imgData = event.target.result;
-                proctorPhoto.src = imgData;
-                if (proctorPhotoMobile) proctorPhotoMobile.src = imgData;
-                try {
-                    localStorage.setItem(PROCTOR_PHOTO_KEY, imgData);
-                    showToast('Proctor photo updated & saved!');
-                } catch (err) {
-                    showToast('Proctor photo updated!');
-                }
-            };
-            reader.readAsDataURL(file);
-        });
-
-        // 6. Real-Time Sync for Register Number & Student Name across Header, Navbar, and Tables
-        const headerRegNo = document.getElementById('headerRegNo');
-        const navRegNo = document.getElementById('navRegNo');
-        const dropdownReg = document.getElementById('dropdownReg');
-        const hostelRegNo = document.getElementById('hostelRegNo');
-
-        const studentNameField = document.getElementById('studentNameField');
-        const dropdownName = document.getElementById('dropdownName');
-
-        headerRegNo.addEventListener('input', () => {
-            const val = headerRegNo.textContent.trim();
-            navRegNo.textContent = val;
-            dropdownReg.textContent = `${val} (STUDENT)`;
-            hostelRegNo.textContent = val;
-        });
-
-        hostelRegNo.addEventListener('input', () => {
-            const val = hostelRegNo.textContent.trim();
-            headerRegNo.textContent = val;
-            navRegNo.textContent = val;
-            dropdownReg.textContent = `${val} (STUDENT)`;
-        });
-
-        studentNameField.addEventListener('input', () => {
-            dropdownName.textContent = studentNameField.textContent.trim();
-        });
-
-        // 7. Auto-Save & Load Editable Fields via localStorage
-        const editableElements = document.querySelectorAll('[data-field]');
-
-        function saveAllData(notify = false) {
-            const data = {};
-            editableElements.forEach(el => {
-                data[el.getAttribute('data-field')] = el.innerText;
-            });
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-                if (notify) showToast('All profile edits saved locally!');
-            } catch (e) {
-                console.error('Storage error:', e);
-            }
-        }
-
-        function loadSavedData() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const data = JSON.parse(saved);
-                    editableElements.forEach(el => {
-                        const key = el.getAttribute('data-field');
-                        if (data[key] !== undefined) {
-                            el.innerText = data[key];
-                        }
-                    });
-                    const currentReg = headerRegNo.innerText.trim();
-                    navRegNo.textContent = currentReg;
-                    dropdownReg.textContent = `${currentReg} (STUDENT)`;
-                    dropdownName.textContent = studentNameField.innerText.trim();
-                }
-
-                const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
-                if (savedPhoto) {
-                    mainPhoto.src = savedPhoto;
-                    navPhoto.src = savedPhoto;
-                }
-
-                const savedProctorPhoto = localStorage.getItem(PROCTOR_PHOTO_KEY);
-                if (savedProctorPhoto) {
-                    proctorPhoto.src = savedProctorPhoto;
-                    if (proctorPhotoMobile) proctorPhotoMobile.src = savedProctorPhoto;
-                }
-            } catch (e) {
-                console.error('Load error:', e);
-            }
-        }
-
-        function resetAllData() {
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(PHOTO_STORAGE_KEY);
-            localStorage.removeItem(PROCTOR_PHOTO_KEY);
-            showToast('Resetting to default VTOP profile...');
-            setTimeout(() => location.reload(), 600);
-        }
-
-        editableElements.forEach(el => {
-            el.addEventListener('blur', () => saveAllData(false));
-            el.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    el.blur();
-                }
-            });
-        });
-
-        // 8. Toast Helper
+        // 5. Toast Helper
         let toastTimeout;
         function showToast(msg) {
             const toast = document.getElementById('vtopToast');
@@ -1154,8 +909,6 @@
                 toast.classList.add('translate-x-full', 'opacity-0');
             }, 2600);
         }
-
-        window.addEventListener('DOMContentLoaded', loadSavedData);
     </script>
 </body>
 </html>
