@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIT Bhopal - VTOP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 for crisp VTOP icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & Merriweather for authentic VIT serif logo -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #ecf0f5;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Authentic VTOP Top Navbar Gradient */
+        .vtop-navbar {
+            background: linear-gradient(90deg, #17548e 0%, #2068ab 40%, #2574b8 75%, #1c5c99 100%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .vit-logo-serif {
+            font-family: 'Merriweather', Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        /* Authentic VTOP Accordion Header Gradient */
+        .vtop-accordion-bar {
+            background: linear-gradient(90deg, #163b69 0%, #1c4c87 35%, #0073d8 60%, #194d8c 85%, #163b69 100%);
+            position: relative;
+            transition: filter 0.15s ease;
+        }
+
+        .vtop-accordion-bar:hover {
+            filter: brightness(1.04);
+        }
+
+        /* Yellow Rounded Icon Badge overlapping left top edge like VTOP */
+        .vtop-yellow-badge {
+            background-color: #ffd100;
+            color: #111111;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+        }
+
+        /* VTOP Data Table Styling matching screenshots */
+        .vtop-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            border: 1px solid #6ea8fe;
+        }
+
+        .vtop-table td {
+            border-bottom: 1px solid #d8cfc2;
+            border-right: 1px solid #d8cfc2;
+            padding: 8px 12px;
+            vertical-align: middle;
+            word-break: break-word;
+        }
+
+        .vtop-label-cell {
+            background-color: #d3d3d3;
+            color: #222222;
+            font-weight: 600;
+            width: 32%;
+            border-right: 1px solid #bcbcbc !important;
+        }
+
+        .vtop-value-cell {
+            background-color: #f8efe2;
+            color: #222222;
+            font-weight: 400;
+            width: 68%;
+        }
+
+        /* Periwinkle Sub-Header Banner (FATHER DETAILS / MOTHER DETAILS) */
+        .vtop-subbanner {
+            background-color: #a9bdf2 !important;
+            color: #1e293b !important;
+            font-weight: 700 !important;
+            text-align: center !important;
+            letter-spacing: 0.4px;
+            border-top: 1px solid #8aa4e6 !important;
+            border-bottom: 1px solid #8aa4e6 !important;
+        }
+
+        /* Editable Field Visual Feedback */
+        [contenteditable="true"] {
+            outline: none;
+            border-radius: 3px;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+            min-height: 20px;
+        }
+
+        .edit-highlight [contenteditable="true"]:hover {
+            box-shadow: inset 0 0 0 1px rgba(0, 115, 216, 0.55);
+            background-color: rgba(255, 255, 255, 0.55);
+            cursor: text;
+        }
+
+        [contenteditable="true"]:focus {
+            box-shadow: 0 0 0 2px #0073d8 !important;
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            padding-left: 4px;
+            padding-right: 4px;
+        }
+
+        /* Left Sidebar Styling (Desktop Rail & Mobile Slide-Over Drawer) */
+        .vtop-sidebar {
+            width: 44px;
+            transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1), transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #f8f9fa;
+            border-right: 1px solid #dee2e6;
+            box-shadow: 2px 0 6px rgba(0,0,0,0.06);
+        }
+
+        .vtop-sidebar.expanded {
+            width: 235px;
+        }
+
+        @media (max-width: 767px) {
+            .vtop-sidebar {
+                position: fixed;
+                top: 50px;
+                left: 0;
+                bottom: 0;
+                width: 245px;
+                transform: translateX(-100%);
+                z-index: 45;
+                overflow-y: auto;
+            }
+            .vtop-sidebar.mobile-open {
+                transform: translateX(0);
+            }
+            .vtop-sidebar.mobile-open .sidebar-label {
+                opacity: 1;
+            }
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            height: 36px;
+            padding: 0 13px;
+            color: #222831;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .sidebar-item:hover {
+            background-color: #e8f1fb;
+            color: #0066cc;
+        }
+
+        .sidebar-item i {
+            width: 18px;
+            text-align: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-label {
+            margin-left: 14px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            font-weight: 500;
+        }
+
+        .vtop-sidebar.expanded .sidebar-label {
+            opacity: 1;
+        }
+
+        /* Maroon/Red Header Labels */
+        .vtop-maroon-label {
+            color: #8b1a1a;
+            font-weight: 700;
+            font-size: 12.5px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Mobile-Friendly Responsive Table Adaptation */
+        @media (max-width: 640px) {
+            .vtop-table {
+                font-size: 12px;
+            }
+            .vtop-table td {
+                padding: 7px 9px;
+            }
+            .vtop-label-cell {
+                width: 42%;
+                font-size: 11px;
+            }
+            .vtop-value-cell {
+                width: 58%;
+                font-size: 12px;
+            }
+        }
+
+        /* Smooth Accordion Body Transition */
+        .accordion-content {
+            transition: all 0.2s ease-in-out;
+        }
+
+        /* Print Styles - hide floating helper controls when printing */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .vtop-sidebar {
+                display: none !important;
+            }
+            body {
+                background-color: #fff;
+            }
+        }
+    </style>
+</head>
+<body class="edit-highlight min-h-screen flex flex-col">
+
+    <!-- Hidden File Inputs for Student & Proctor Photo Uploads -->
+    <input type="file" id="avatarUploadInput" accept="image/*" class="hidden">
+    <input type="file" id="proctorUploadInput" accept="image/*" class="hidden">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden"></div>
+
+    <!-- TOP NAVBAR -->
+    <header class="vtop-navbar text-white h-[50px] px-2.5 sm:px-3 flex items-center justify-between sticky top-0 z-50 select-none">
+        <!-- Left Group: Hamburger + VIT Logo + Campus + Action Icons + Quick Links -->
+        <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+            <button id="sidebarToggleBtn" title="Toggle Navigation Menu" class="p-2 rounded hover:bg-white/15 focus:outline-none transition shrink-0">
+                <i class="fa-solid fa-bars text-base"></i>
+            </button>
+
+            <div class="flex items-baseline space-x-1.5 sm:space-x-2 truncate">
+                <span class="vit-logo-serif text-xl sm:text-2xl font-black tracking-wider">VIT</span>
+                <span class="text-[11px] sm:text-[13px] font-medium text-blue-50 truncate">(Bhopal Campus)</span>
+            </div>
+
+            <!-- Home, Print, Star Icons -->
+            <div class="hidden md:flex items-center space-x-2.5 pl-2 text-white/90">
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Home" class="hover:text-white transition p-1">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </button>
+                <button onclick="window.print()" title="Print Profile" class="hover:text-white transition p-1">
+                    <i class="fa-solid fa-print text-sm"></i>
+                </button>
+                <button id="bookmarkBtn" onclick="showToast('Page added to VTOP Favourites')" title="Bookmark Page" class="hover:text-yellow-300 transition p-1">
+                    <i class="fa-regular fa-star text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Quick Links Dropdown -->
+            <div class="relative hidden lg:block">
+                <button id="quickLinksBtn" class="bg-[#154475]/80 hover:bg-[#11375e] border border-white/25 text-xs px-2.5 py-1.5 rounded flex items-center space-x-1.5 transition">
+                    <span>Quick Links</span>
+                    <i class="fa-solid fa-caret-down text-[10px]"></i>
+                </button>
+                <div id="quickLinksMenu" class="hidden absolute left-0 mt-1.5 w-48 bg-white text-gray-800 rounded shadow-lg border border-gray-200 py-1 text-xs z-50">
+                    <a href="#personal-sec" onclick="openSection('personal')" class="block px-3.5 py-2 hover:bg-blue-50 hover:text-blue-700">Personal Information</a>
+                    <a href="#educational-sec" onclick="openSection('educational')" class="block px-3.5 py-2 hover:bg-blue-50 hover:text-blue-700">Educational Information</a>
+                    <a href="#family-sec" onclick="openSection('family')" class="block px-3.5 py-2 hover:bg-blue-50 hover:text-blue-700">Family Information</a>
+                    <a href="#proctor-sec" onclick="openSection('proctor')" class="block px-3.5 py-2 hover:bg-blue-50 hover:text-blue-700">Proctor Information</a>
+                    <a href="#hostel-sec" onclick="openSection('hostel')" class="block px-3.5 py-2 hover:bg-blue-50 hover:text-blue-700 font-semibold text-blue-800">Hostel Information</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center/Right Group: Session Timer & User Profile Dropdown -->
+        <div class="flex items-center space-x-2 sm:space-x-6 shrink-0">
+            <!-- Session Countdown (clickable to reset) -->
+            <button onclick="resetSessionTimer()" title="Click to reset session timer" class="flex items-center text-[11px] sm:text-xs font-semibold tracking-wide text-white hover:text-yellow-200 transition px-1.5 py-1 rounded">
+                <span class="hidden xs:inline">Session Time :&nbsp;</span>
+                <span class="xs:hidden"><i class="fa-regular fa-clock mr-1"></i></span>
+                <span id="sessionTimerDisplay" class="tabular-nums">6m 51s</span>
+            </button>
+
+            <!-- User Profile Pill -->
+            <div class="relative">
+                <button id="userMenuBtn" class="flex items-center space-x-1.5 sm:space-x-2 hover:bg-white/10 py-1 px-1.5 sm:px-2 rounded transition focus:outline-none">
+                    <img id="navAvatarImg"
+                         src=/download.png
+                         alt="Student Avatar"
+                         class="w-7 h-7 rounded-full object-cover border border-white/70 bg-gray-200">
+                    <span class="hidden sm:inline text-xs font-semibold tracking-tight uppercase">
+                        <span id="navRegNo">23BAI10462</span> (STUDENT)
+                    </span>
+                    <i class="fa-solid fa-caret-down text-[10px]"></i>
+                </button>
+
+                <!-- User Dropdown -->
+                <div id="userDropdownMenu" class="hidden absolute right-0 mt-1.5 w-56 bg-white text-gray-800 rounded shadow-lg border border-gray-200 py-1.5 text-xs z-50">
+                    <div class="px-3.5 py-2 border-b border-gray-100">
+                        <p class="font-bold text-gray-900 truncate" id="dropdownName">ISHAAN MITTAL</p>
+                        <p class="text-gray-500 text-[11px]" id="dropdownReg">23BAI10462 (STUDENT)</p>
+                    </div>
+                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2">
+                        <i class="fa-solid fa-id-card text-blue-600 w-4"></i>
+                        <span>Profile</span>
+                    </button>
+                    <button onclick="triggerPhotoUpload()" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2">
+                        <i class="fa-solid fa-camera text-blue-600 w-4"></i>
+                        <span>Upload Student Photo</span>
+                    </button>
+                    <button onclick="showToast('Password change portal opened')" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2">
+                        <i class="fa-solid fa-key text-amber-600 w-4"></i>
+                        <span>Change Password</span>
+                    </button>
+                    <button onclick="saveAllData(true)" class="w-full text-left px-3.5 py-2 hover:bg-blue-50 text-gray-700 flex items-center space-x-2 border-t border-gray-100">
+                        <i class="fa-solid fa-floppy-disk text-green-600 w-4"></i>
+                        <span>Save Edits Locally</span>
+                    </button>
+                    <button onclick="resetAllData()" class="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 flex items-center space-x-2">
+                        <i class="fa-solid fa-rotate-left w-4"></i>
+                        <span>Reset Default Data</span>
+                    </button>
+                    <button onclick="showToast('Signed out of VTOP session')" class="w-full text-left px-3.5 py-2 hover:bg-gray-100 text-gray-700 flex items-center space-x-2 border-t border-gray-100 font-medium">
+                        <i class="fa-solid fa-right-from-bracket text-gray-600 w-4"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY LAYOUT (Sidebar + Content Area) -->
+    <div class="flex flex-1">
+
+        <!-- LEFT VERTICAL ICON SIDEBAR -->
+        <aside id="vtopSidebar" class="vtop-sidebar shrink-0 pt-2 pb-10 select-none">
+            <nav class="flex flex-col space-y-0.5">
+                <div class="sidebar-item" title="Contact Us" onclick="handleSidebarNav('VTOP Helpdesk: vtophelp@vitbhopal.ac.in')">
+                    <i class="fa-solid fa-phone"></i>
+                    <span class="sidebar-label">Contact Us</span>
+                </div>
+                <div class="sidebar-item bg-blue-50 text-blue-700" title="My Info" onclick="handleSidebarNav('Viewing Student Profile')">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span class="sidebar-label font-semibold">My Info</span>
+                </div>
+                <div class="sidebar-item" title="Info Corner" onclick="handleSidebarNav('Info Corner')">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="sidebar-label">Info Corner</span>
+                </div>
+                <div class="sidebar-item" title="Proctor" onclick="openSection('proctor', true)">
+                    <i class="fa-solid fa-paw"></i>
+                    <span class="sidebar-label">Proctor Details</span>
+                </div>
+                <div class="sidebar-item" title="Academics" onclick="openSection('educational', true)">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span class="sidebar-label">Academics</span>
+                </div>
+                <div class="sidebar-item" title="Research" onclick="handleSidebarNav('Research Portal')">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <span class="sidebar-label">Research</span>
+                </div>
+                <div class="sidebar-item" title="Examination" onclick="handleSidebarNav('Examination Schedule & Grades')">
+                    <i class="fa-solid fa-book"></i>
+                    <span class="sidebar-label">Examination</span>
+                </div>
+                <div class="sidebar-item" title="Services" onclick="handleSidebarNav('Student Services')">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span class="sidebar-label">Services</span>
+                </div>
+                <div class="sidebar-item" title="Travel / Leave" onclick="handleSidebarNav('Outing & Leave Requests')">
+                    <i class="fa-solid fa-plane"></i>
+                    <span class="sidebar-label">Leave Requests</span>
+                </div>
+                <div class="sidebar-item" title="Events & Spotlight" onclick="handleSidebarNav('Campus Events')">
+                    <i class="fa-solid fa-certificate"></i>
+                    <span class="sidebar-label">Spotlight</span>
+                </div>
+                <div class="sidebar-item" title="Finance" onclick="handleSidebarNav('Online Fee Payments & Receipts')">
+                    <i class="fa-solid fa-money-bill-1"></i>
+                    <span class="sidebar-label">Payments</span>
+                </div>
+                <div class="sidebar-item" title="Convocation" onclick="handleSidebarNav('Alumni & Convocation')">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span class="sidebar-label">Alumni</span>
+                </div>
+                <div class="sidebar-item" title="Hostels" onclick="openSection('hostel', true)">
+                    <i class="fa-solid fa-house"></i>
+                    <span class="sidebar-label">Hostels</span>
+                </div>
+                <div class="sidebar-item" title="Documents" onclick="handleSidebarNav('Bonafide & Documents')">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span class="sidebar-label">Documents</span>
+                </div>
+                <div class="sidebar-item" title="Anti-Ragging" onclick="handleSidebarNav('Student Welfare & Discipline')">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="sidebar-label">Student Welfare</span>
+                </div>
+                <div class="sidebar-item" title="Achievements" onclick="handleSidebarNav('Co-curricular & Sports')">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span class="sidebar-label">Achievements</span>
+                </div>
+                <div class="sidebar-item" title="Clubs & Chapters" onclick="handleSidebarNav('Clubs & Chapters')">
+                    <i class="fa-solid fa-anchor"></i>
+                    <span class="sidebar-label">Clubs & Chapters</span>
+                </div>
+                <div class="sidebar-item" title="Feedback" onclick="handleSidebarNav('Course & Faculty Feedback')">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="sidebar-label">Feedback</span>
+                </div>
+                <div class="sidebar-item" title="Change Password" onclick="handleSidebarNav('Password & Security')">
+                    <i class="fa-solid fa-lock"></i>
+                    <span class="sidebar-label">My Account</span>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="flex-1 p-2.5 sm:p-5 max-w-full overflow-x-hidden">
+            <!-- Outer White Card Container matching VTOP Content Frame -->
+            <div class="bg-white rounded-md shadow-sm border border-gray-200 p-3 sm:p-6">
+
+                <!-- TOP STUDENT HEADER SUMMARY -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center pb-6">
+
+                    <!-- Left Column: Photo Box (110x135) + Student Name -->
+                    <div class="lg:col-span-3 flex flex-col items-center justify-center">
+                        <div onclick="triggerPhotoUpload()"
+                             title="Click to upload or change profile photo"
+                             class="group relative w-[110px] h-[135px] rounded-md border border-[#337ab7] overflow-hidden bg-gray-100 cursor-pointer shadow-xs">
+                            <img id="mainProfilePhoto"
+                                 src=/download.png
+                                 alt="Student Photo"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-[10px] font-medium text-center p-1">
+                                <i class="fa-solid fa-camera text-sm mb-1"></i>
+                                <span>Change Photo</span>
+                            </div>
+                        </div>
+                        <div id="studentNameField"
+                             data-field="studentName"
+                             contenteditable="true"
+                             spellcheck="false"
+                             class="mt-1.5 text-[11px] font-bold text-gray-800 uppercase tracking-wide text-center px-1">ISHAAN MITTAL</div>
+                    </div>
+
+                    <!-- Center Column: Register Number & Program/Branch -->
+                    <div class="lg:col-span-5 space-y-3 text-center sm:text-left">
+                        <div class="text-[13px]">
+                            <span class="vtop-maroon-label">REGISTER NUMBER: </span>
+                            <span id="headerRegNo"
+                                  data-field="regNo"
+                                  contenteditable="true"
+                                  spellcheck="false"
+                                  class="text-gray-900 font-medium">23BAI10462</span>
+                        </div>
+
+                        <div class="space-y-1.5 text-[13px]">
+                            <div class="vtop-maroon-label">PROGRAM &amp; BRANCH:</div>
+                            <div id="programBranchField"
+                                 data-field="programBranch"
+                                 contenteditable="true"
+                                 spellcheck="false"
+                                 class="text-gray-900 leading-snug font-normal pt-0.5">BTECH - Computer Science and Engineering (Artificial Intelligence and Machine Learning)</div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: VIT Email & School Name -->
+                    <div class="lg:col-span-4 space-y-3 text-center sm:text-left">
+                        <div class="text-[13px] break-all">
+                            <span class="vtop-maroon-label">VIT EMAIL: </span>
+                            <span id="vitEmailField"
+                                  data-field="vitEmail"
+                                  contenteditable="true"
+                                  spellcheck="false"
+                                  class="text-gray-900 font-normal">ishaan.23bai10462@vitbhopal.ac.in</span>
+                        </div>
+
+                        <div class="text-[13px]">
+                            <span class="vtop-maroon-label">SCHOOL NAME: </span>
+                            <span id="schoolNameField"
+                                  data-field="schoolName"
+                                  contenteditable="true"
+                                  spellcheck="false"
+                                  class="text-gray-900 font-normal">School of Computing Science and Engineering</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACCORDION SECTIONS STACK -->
+                <div class="space-y-4 mt-1">
+
+                    <!-- 1. PERSONAL INFORMATION -->
+                    <section id="personal-sec" class="border border-gray-300 bg-white">
+                        <button type="button"
+                                onclick="toggleAccordion('personal')"
+                                class="vtop-accordion-bar w-full h-[46px] px-0 flex items-center justify-between text-left focus:outline-none">
+                            <div class="flex items-center h-full">
+                                <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-address-book text-lg"></i>
+                                </div>
+                                <span id="title-personal" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">PERSONAL INFORMATION</span>
+                            </div>
+                            <i id="chevron-personal" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
+                        </button>
+
+                        <div id="body-personal" class="accordion-content p-2.5 sm:p-4 bg-white">
+                            <table class="vtop-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="vtop-label-cell">APPLICATION NUMBER</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_appNo">2023010329</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">STUDENT NAME</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_name">ISHAAN MITTAL</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">DATE OF BIRTH</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_dob">29-Dec-2004</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">GENDER</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_gender">MALE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">NATIVE LANGUAGE</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_lang">HINDI</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">NATIVE STATE</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_state">UTTAR PRADESH</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">BLOOD GROUP</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_blood">B+</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">PHYSICALLY CHALLENGED</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_phys">NO</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">COMMUNITY</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_comm">GENERAL</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">RELIGION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_relig">HINDU</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">CASTE</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_caste">GENERAL UNRESERVED</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">NATIONALITY</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_nation">INDIAN</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">HOSTELLER</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="p_hostel">HOSTELLER</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- 2. EDUCATIONAL INFORMATION -->
+                    <section id="educational-sec" class="border border-gray-300 bg-white">
+                        <button type="button"
+                                onclick="toggleAccordion('educational')"
+                                class="vtop-accordion-bar w-full h-[46px] px-0 flex items-center justify-between text-left focus:outline-none">
+                            <div class="flex items-center h-full">
+                                <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-graduation-cap text-base"></i>
+                                </div>
+                                <span id="title-educational" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">EDUCATIONAL INFORMATION</span>
+                            </div>
+                            <i id="chevron-educational" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200 rotate-180"></i>
+                        </button>
+
+                        <div id="body-educational" class="accordion-content hidden p-2.5 sm:p-4 bg-white">
+                            <table class="vtop-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="vtop-label-cell">10TH BOARD</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10board">CBSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">10TH SCHOOL NAME</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10school">ST. PETER'S COLLEGE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">10TH YEAR OF PASSING</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10year">2021</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">10TH PERCENTAGE / CGPA</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_10perc">94.2%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">12TH BOARD</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12board">CBSE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">12TH SCHOOL NAME</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12school">ST. PETER'S COLLEGE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">12TH YEAR OF PASSING</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12year">2023</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">12TH PERCENTAGE / CGPA</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_12perc">91.4%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">QUALIFYING EXAM</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_qual">VITEEE</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">ADMISSION YEAR</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="e_admyear">2023</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- 3. FAMILY INFORMATION -->
+                    <section id="family-sec" class="border border-gray-300 bg-white">
+                        <button type="button"
+                                onclick="toggleAccordion('family')"
+                                class="vtop-accordion-bar w-full h-[46px] px-0 flex items-center justify-between text-left focus:outline-none">
+                            <div class="flex items-center h-full">
+                                <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-users text-base"></i>
+                                </div>
+                                <span id="title-family" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">FAMILY INFORMATION</span>
+                            </div>
+                            <i id="chevron-family" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
+                        </button>
+
+                        <div id="body-family" class="accordion-content p-2.5 sm:p-4 bg-white">
+                            <table class="vtop-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="vtop-label-cell">NO.OF.BROTHERS</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_bro">0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">NO.OF.SISTERS</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_sis">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">IF BROTHER/SISTER STUDYING IN VIT</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studying">NO</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">STUDYING DETAILS</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studying_det">NA</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">IF BROTHER/SISTER STUDIED IN VIT</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studied">NO</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">STUDIED DETAILS</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_studied_det">NA</td>
+                                    </tr>
+                                    <!-- Periwinkle Full-Width Sub-Header: FATHER DETAILS -->
+                                    <tr>
+                                        <td colspan="2" class="vtop-subbanner" contenteditable="true" data-field="f_banner_father">FATHER DETAILS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FATHER NAME</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_father">AMBUJ MITTAL</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">QUALIFICATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_fqual">GRADUATION</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">OCCUPATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_focc">BUSINESS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">ORGANIZATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_forg">CYCLE PARTS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">DESIGNATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_fdesig">PROPRIETOR</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">MOBILE NUMBER</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_fmobile">9837000000</td>
+                                    </tr>
+                                    <!-- Periwinkle Full-Width Sub-Header: MOTHER DETAILS -->
+                                    <tr>
+                                        <td colspan="2" class="vtop-subbanner" contenteditable="true" data-field="f_banner_mother">MOTHER DETAILS</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">MOTHER NAME</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_mother">MOTHER NAME</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">QUALIFICATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_mqual">GRADUATION</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">OCCUPATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="f_mocc">HOMEMAKER</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- 4. PROCTOR INFORMATION (With Right-Side Embedded Proctor Photo Box) -->
+                    <section id="proctor-sec" class="border border-gray-300 bg-white">
+                        <button type="button"
+                                onclick="toggleAccordion('proctor')"
+                                class="vtop-accordion-bar w-full h-[46px] px-0 flex items-center justify-between text-left focus:outline-none">
+                            <div class="flex items-center h-full">
+                                <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-circle-user text-lg"></i>
+                                </div>
+                                <span id="title-proctor" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">PROCTOR INFORMATION</span>
+                            </div>
+                            <i id="chevron-proctor" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
+                        </button>
+
+                        <div id="body-proctor" class="accordion-content p-2.5 sm:p-4 bg-white">
+                            <table class="vtop-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY ID</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_id">100314</td>
+                                        <!-- Embedded Right-Side Proctor Photo Box spanning rows 1-4 on desktop -->
+                                        <td rowspan="4" class="hidden sm:table-cell bg-[#f8efe2] border-b border-[#d8cfc2] w-[140px] text-center align-middle p-2">
+                                            <div onclick="triggerProctorPhotoUpload()"
+                                                 title="Click to upload Proctor photo"
+                                                 class="group relative mx-auto w-[105px] h-[122px] rounded border border-[#5b9bd5] overflow-hidden bg-white cursor-pointer shadow-xs">
+                                                <img id="proctorPhotoImg"
+                                                     src="https://placehold.co/210x244/334155/ffffff?text=KOMARASAMY+G"
+                                                     alt="Proctor Photo"
+                                                     class="w-full h-full object-cover">
+                                                <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-[10px] font-medium p-1">
+                                                    <i class="fa-solid fa-camera text-xs mb-1"></i>
+                                                    <span>Edit Photo</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY NAME</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_name">KOMARASAMY G</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY DESIGNATION</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_desig">Associate professor Senior Grade 2</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">SCHOOL</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="pr_school">School of Computing Science Engineering and Artificial Intelligence (SCAI)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">CABIN</td>
+                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_cabin">AB2 - G-03</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY DEPARTMENT</td>
+                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_dept">BAI</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY EMAIL</td>
+                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_email">komarasamy.g@vitbhopal.ac.in</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY INTERCOM</td>
+                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_intercom"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">FACULTY MOBILE NUMBER</td>
+                                        <td colspan="2" class="vtop-value-cell" contenteditable="true" data-field="pr_mobile">9715614081</td>
+                                    </tr>
+                                    <!-- Mobile-only Proctor Photo row so mobile users can also view/edit Proctor Photo -->
+                                    <tr class="sm:hidden">
+                                        <td class="vtop-label-cell">FACULTY PHOTO</td>
+                                        <td class="vtop-value-cell">
+                                            <div onclick="triggerProctorPhotoUpload()"
+                                                 class="relative w-[90px] h-[105px] rounded border border-[#5b9bd5] overflow-hidden bg-white cursor-pointer">
+                                                <img id="proctorPhotoImgMobile"
+                                                     src="https://placehold.co/210x244/334155/ffffff?text=KOMARASAMY+G"
+                                                     alt="Proctor Photo"
+                                                     class="w-full h-full object-cover">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- 5. HOSTEL INFORMATION -->
+                    <section id="hostel-sec" class="border border-gray-300 bg-white">
+                        <button type="button"
+                                onclick="toggleAccordion('hostel')"
+                                class="vtop-accordion-bar w-full h-[46px] px-0 flex items-center justify-between text-left focus:outline-none">
+                            <div class="flex items-center h-full">
+                                <div class="vtop-yellow-badge w-[36px] h-[36px] -mt-2 ml-0.5 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-house-user text-base"></i>
+                                </div>
+                                <span id="title-hostel" class="ml-3.5 sm:ml-5 text-[15px] sm:text-[18px] font-normal tracking-wide text-white uppercase">HOSTEL INFORMATION</span>
+                            </div>
+                            <i id="chevron-hostel" class="fa-solid fa-chevron-up text-xs text-blue-300 mr-4 transition-transform duration-200"></i>
+                        </button>
+
+                        <div id="body-hostel" class="accordion-content p-2.5 sm:p-4 bg-white">
+                            <table class="vtop-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="vtop-label-cell">Application Number</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_appNo">2023010329</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">Register Number</td>
+                                        <td id="hostelRegNo" class="vtop-value-cell" contenteditable="true" data-field="h_regNo">23BAI10462</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">Block Name</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_block">MENS HOSTEL BLOCK 3 (BOYS HOSTEL - Block )</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">Room No.</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_room">B309</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">Bed Type</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_bed">3- BED -NANF</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="vtop-label-cell">Mess Information</td>
+                                        <td class="vtop-value-cell" contenteditable="true" data-field="h_mess">MA</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- DISCREET FLOATING EDIT & PERSISTENCE TOOLBAR (Bottom-Right) -->
+    
+
+    <!-- NON-BLOCKING TOAST NOTIFICATION -->
+    <div id="vtopToast" class="no-print fixed top-14 right-4 z-50 bg-[#163b69] text-white text-xs px-4 py-2.5 rounded shadow-lg border border-blue-400/30 transform translate-x-full opacity-0 transition-all duration-300 flex items-center space-x-2">
+        <i class="fa-solid fa-circle-info text-yellow-400"></i>
+        <span id="vtopToastText">Saved!</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'vtop_bhopal_profile_v2';
+        const PHOTO_STORAGE_KEY = 'vtop_bhopal_photo_v2';
+        const PROCTOR_PHOTO_KEY = 'vtop_bhopal_proctor_photo_v2';
+
+        // 1. Live Session Countdown Timer starting at 6m 51s (411 seconds)
+        let sessionSeconds = (6 * 60) + 51;
+        const timerEl = document.getElementById('sessionTimerDisplay');
+
+        function resetSessionTimer() {
+            sessionSeconds = (6 * 60) + 51;
+            timerEl.textContent = '6m 51s';
+            showToast('VTOP Session timer refreshed (6m 51s)');
+        }
+
+        setInterval(() => {
+            if (sessionSeconds > 0) {
+                sessionSeconds--;
+            } else {
+                sessionSeconds = (6 * 60) + 51;
+            }
+            const mins = Math.floor(sessionSeconds / 60);
+            const secs = sessionSeconds % 60;
+            timerEl.textContent = `${mins}m ${secs < 10 ? '0' + secs : secs}s`;
+        }, 1000);
+
+        // 2. Responsive Sidebar Toggle (Desktop Expand vs Mobile Slide-Over Drawer)
+        const sidebar = document.getElementById('vtopSidebar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
+
+        function closeMobileSidebar() {
+            sidebar.classList.remove('mobile-open');
+            sidebarBackdrop.classList.add('hidden');
+        }
+
+        sidebarToggleBtn.addEventListener('click', () => {
+            if (window.innerWidth < 768) {
+                const isOpen = sidebar.classList.toggle('mobile-open');
+                sidebarBackdrop.classList.toggle('hidden', !isOpen);
+            } else {
+                sidebar.classList.toggle('expanded');
+            }
+        });
+
+        sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+        function handleSidebarNav(label) {
+            closeMobileSidebar();
+            showToast(label);
+        }
+
+        // 3. Dropdown Menus (Quick Links & User Profile)
+        const quickLinksBtn = document.getElementById('quickLinksBtn');
+        const quickLinksMenu = document.getElementById('quickLinksMenu');
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userDropdownMenu = document.getElementById('userDropdownMenu');
+
+        if (quickLinksBtn) {
+            quickLinksBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                quickLinksMenu.classList.toggle('hidden');
+                userDropdownMenu.classList.add('hidden');
+            });
+        }
+
+        userMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            userDropdownMenu.classList.toggle('hidden');
+            if (quickLinksMenu) quickLinksMenu.classList.add('hidden');
+        });
+
+        document.addEventListener('click', () => {
+            if (quickLinksMenu) quickLinksMenu.classList.add('hidden');
+            userDropdownMenu.classList.add('hidden');
+        });
+
+        // 4. Accordion Toggle, Open Section, and Expand/Collapse All
+        const sectionKeys = ['personal', 'educational', 'family', 'proctor', 'hostel'];
+        let allExpanded = true;
+
+        function toggleAccordion(sectionKey) {
+            const body = document.getElementById(`body-${sectionKey}`);
+            const chevron = document.getElementById(`chevron-${sectionKey}`);
+            const isHidden = body.classList.contains('hidden');
+
+            if (isHidden) {
+                body.classList.remove('hidden');
+                chevron.classList.remove('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                chevron.classList.add('rotate-180');
+            }
+        }
+
+        function openSection(sectionKey, fromSidebar = false) {
+            if (fromSidebar) closeMobileSidebar();
+            const body = document.getElementById(`body-${sectionKey}`);
+            const chevron = document.getElementById(`chevron-${sectionKey}`);
+            const sec = document.getElementById(`${sectionKey}-sec`);
+            if (body && body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+            if (sec) {
+                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function toggleAllSections() {
+            const btn = document.getElementById('toggleAllBtn');
+            allExpanded = !allExpanded;
+            sectionKeys.forEach(key => {
+                const body = document.getElementById(`body-${key}`);
+                const chevron = document.getElementById(`chevron-${key}`);
+                if (allExpanded) {
+                    body.classList.remove('hidden');
+                    chevron.classList.remove('rotate-180');
+                } else {
+                    body.classList.add('hidden');
+                    chevron.classList.add('rotate-180');
+                }
+            });
+            btn.innerHTML = allExpanded
+                ? '<i class="fa-solid fa-layer-group text-amber-300"></i><span>Collapse All</span>'
+                : '<i class="fa-solid fa-layer-group text-amber-300"></i><span>Expand All</span>';
+        }
+
+        // 5. Photo Upload Handling (Student Photo & Proctor Photo)
+        const avatarInput = document.getElementById('avatarUploadInput');
+        const mainPhoto = document.getElementById('mainProfilePhoto');
+        const navPhoto = document.getElementById('navAvatarImg');
+
+        const proctorInput = document.getElementById('proctorUploadInput');
+        const proctorPhoto = document.getElementById('proctorPhotoImg');
+        const proctorPhotoMobile = document.getElementById('proctorPhotoImgMobile');
+
+        function triggerPhotoUpload() {
+            avatarInput.click();
+        }
+
+        function triggerProctorPhotoUpload() {
+            proctorInput.click();
+        }
+
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imgData = event.target.result;
+                mainPhoto.src = imgData;
+                navPhoto.src = imgData;
+                try {
+                    localStorage.setItem(PHOTO_STORAGE_KEY, imgData);
+                    showToast('Student photo updated & saved!');
+                } catch (err) {
+                    showToast('Student photo updated!');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        proctorInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const imgData = event.target.result;
+                proctorPhoto.src = imgData;
+                if (proctorPhotoMobile) proctorPhotoMobile.src = imgData;
+                try {
+                    localStorage.setItem(PROCTOR_PHOTO_KEY, imgData);
+                    showToast('Proctor photo updated & saved!');
+                } catch (err) {
+                    showToast('Proctor photo updated!');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 6. Real-Time Sync for Register Number & Student Name across Header, Navbar, and Tables
+        const headerRegNo = document.getElementById('headerRegNo');
+        const navRegNo = document.getElementById('navRegNo');
+        const dropdownReg = document.getElementById('dropdownReg');
+        const hostelRegNo = document.getElementById('hostelRegNo');
+
+        const studentNameField = document.getElementById('studentNameField');
+        const dropdownName = document.getElementById('dropdownName');
+
+        headerRegNo.addEventListener('input', () => {
+            const val = headerRegNo.textContent.trim();
+            navRegNo.textContent = val;
+            dropdownReg.textContent = `${val} (STUDENT)`;
+            hostelRegNo.textContent = val;
+        });
+
+        hostelRegNo.addEventListener('input', () => {
+            const val = hostelRegNo.textContent.trim();
+            headerRegNo.textContent = val;
+            navRegNo.textContent = val;
+            dropdownReg.textContent = `${val} (STUDENT)`;
+        });
+
+        studentNameField.addEventListener('input', () => {
+            dropdownName.textContent = studentNameField.textContent.trim();
+        });
+
+        // 7. Auto-Save & Load Editable Fields via localStorage
+        const editableElements = document.querySelectorAll('[data-field]');
+
+        function saveAllData(notify = false) {
+            const data = {};
+            editableElements.forEach(el => {
+                data[el.getAttribute('data-field')] = el.innerText;
+            });
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                if (notify) showToast('All profile edits saved locally!');
+            } catch (e) {
+                console.error('Storage error:', e);
+            }
+        }
+
+        function loadSavedData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    editableElements.forEach(el => {
+                        const key = el.getAttribute('data-field');
+                        if (data[key] !== undefined) {
+                            el.innerText = data[key];
+                        }
+                    });
+                    const currentReg = headerRegNo.innerText.trim();
+                    navRegNo.textContent = currentReg;
+                    dropdownReg.textContent = `${currentReg} (STUDENT)`;
+                    dropdownName.textContent = studentNameField.innerText.trim();
+                }
+
+                const savedPhoto = localStorage.getItem(PHOTO_STORAGE_KEY);
+                if (savedPhoto) {
+                    mainPhoto.src = savedPhoto;
+                    navPhoto.src = savedPhoto;
+                }
+
+                const savedProctorPhoto = localStorage.getItem(PROCTOR_PHOTO_KEY);
+                if (savedProctorPhoto) {
+                    proctorPhoto.src = savedProctorPhoto;
+                    if (proctorPhotoMobile) proctorPhotoMobile.src = savedProctorPhoto;
+                }
+            } catch (e) {
+                console.error('Load error:', e);
+            }
+        }
+
+        function resetAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            localStorage.removeItem(PHOTO_STORAGE_KEY);
+            localStorage.removeItem(PROCTOR_PHOTO_KEY);
+            showToast('Resetting to default VTOP profile...');
+            setTimeout(() => location.reload(), 600);
+        }
+
+        editableElements.forEach(el => {
+            el.addEventListener('blur', () => saveAllData(false));
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    el.blur();
+                }
+            });
+        });
+
+        // 8. Toast Helper
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('vtopToast');
+            const toastText = document.getElementById('vtopToastText');
+            toastText.textContent = msg;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 2600);
+        }
+
+        window.addEventListener('DOMContentLoaded', loadSavedData);
+    </script>
+</body>
+</html>
